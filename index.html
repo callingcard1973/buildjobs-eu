@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BuildJobs.eu - Construction Jobs & B2B Contractor Marketplace</title>
+<meta name="description" content="Construction jobs in Europe for workers. B2B marketplace connecting Scandinavian employers with Eastern European contractors.">
+<link rel="canonical" href="https://buildjobs.eu/">
+<meta name="keywords" content="construction jobs europe, builder jobs germany, B2B contractors, construction teams, scandinavian projects">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#08080d;--surface:#0f0f17;--surface-raised:#1a1a28;--border:#1e1e30;
+  --border-accent:#f59e0b;--text:#e8e8ec;--text-muted:#7e7e96;--text-dim:#4a4a62;
+  --accent:#f59e0b;--accent-hot:#fbbf24;--accent-glow:rgba(245,158,11,0.15);
+  --accent-glow-strong:rgba(245,158,11,0.30);--green:#22c55e;--green-dim:rgba(34,197,94,0.10);
+  --blue:#3b82f6;--blue-dim:rgba(59,130,246,0.08);
+  --radius:8px;--radius-lg:12px;
+  --font:'DM Sans',-apple-system,sans-serif;--mono:'Space Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:9999}
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(59,130,246,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,0.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0}
+body>*{position:relative;z-index:1}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s cubic-bezier(0.16,1,0.3,1),transform 0.6s cubic-bezier(0.16,1,0.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+.header{position:sticky;top:0;z-index:100;background:rgba(8,8,13,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 0}
+.header-content{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:0 2rem}
+.logo{font-family:var(--mono);font-size:1.3rem;font-weight:700;color:var(--accent);text-decoration:none;letter-spacing:-0.5px}
+.logo span{color:var(--text-dim);font-weight:400}
+.logo::after{content:'_';animation:blink 1.2s step-end infinite;color:var(--accent)}
+@keyframes blink{50%{opacity:0}}
+.nav-links{display:flex;gap:1.5rem;align-items:center}
+.nav-links a{color:var(--text-muted);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent)}
+.lang-selector{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lang-btn{padding:4px 10px;border-radius:4px;text-decoration:none;font-size:0.78rem;background:rgba(255,255,255,0.04);color:var(--text-muted);border:1px solid var(--border);transition:all 0.2s;font-weight:500}
+.lang-btn:hover,.lang-btn.active{background:var(--accent);color:#000;border-color:var(--accent);font-weight:700}
+
+.hero{position:relative;padding:60px 20px 40px;text-align:center;overflow:hidden}
+.hero::before{content:'';position:absolute;width:700px;height:700px;top:-350px;left:50%;margin-left:-350px;background:radial-gradient(circle,rgba(245,158,11,0.08) 0%,rgba(245,158,11,0.02) 40%,transparent 70%);animation:orb-drift 20s ease-in-out infinite alternate;pointer-events:none}
+@keyframes orb-drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-60px,30px) scale(1.1)}100%{transform:translate(40px,-20px) scale(0.95)}}
+.hero::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:repeating-linear-gradient(90deg,var(--accent) 0px,var(--accent) 20px,transparent 20px,transparent 30px)}
+.hero h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:0.6rem;position:relative}
+.hero h1 em{font-style:normal;color:var(--accent);position:relative}
+.hero p{color:var(--text-muted);font-size:1rem;max-width:600px;margin:0 auto 25px;line-height:1.65}
+
+.dual-cta{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:900px;margin:0 auto 2rem;padding:0 1rem}
+.cta-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;text-align:center;transition:all 0.3s}
+.cta-box:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.3)}
+.cta-box h2{font-size:1.3rem;margin-bottom:0.5rem;font-weight:700}
+.cta-box p{color:var(--text-muted);font-size:0.9rem;margin-bottom:1.5rem;line-height:1.5}
+.cta-box .icon{font-size:2.5rem;margin-bottom:1rem}
+.cta-btn{display:inline-flex;align-items:center;gap:0.5rem;padding:14px 32px;background:var(--accent);color:#000;text-decoration:none;border-radius:6px;font-size:1rem;font-weight:700;transition:transform 0.2s,box-shadow 0.2s}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 6px 24px var(--accent-glow-strong)}
+.cta-btn-secondary{background:var(--surface-raised);color:var(--text);border:1px solid var(--border)}
+.cta-btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+
+.section{padding:50px 20px;max-width:1200px;margin:0 auto}
+.section-divider{display:flex;align-items:center;gap:1rem;margin-bottom:2rem}
+.section-divider::before{content:'';flex:0 0 40px;height:2px;background:var(--accent)}
+.section-divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border) 0%,transparent 100%)}
+.section-divider h2{font-family:var(--mono);font-size:0.82rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:3px;white-space:nowrap}
+
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.feature{background:var(--surface);padding:1.5rem;border-radius:var(--radius);border:1px solid var(--border);text-align:center;transition:border-color 0.3s,transform 0.3s}
+.feature:hover{border-color:rgba(245,158,11,0.3);transform:translateY(-3px)}
+.feature-icon{font-size:2rem;margin-bottom:0.75rem}
+.feature h3{font-size:0.95rem;font-weight:700;margin-bottom:0.4rem}
+.feature p{font-size:0.82rem;color:var(--text-muted);line-height:1.55}
+
+.countries{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}
+.country-tag{padding:8px 16px;background:var(--surface);color:var(--text-muted);border-radius:20px;font-size:0.85rem;border:1px solid var(--border);transition:all 0.2s;font-weight:500}
+.country-tag:hover{border-color:var(--accent);color:var(--accent)}
+
+.b2b-section{background:linear-gradient(135deg,rgba(59,130,246,0.05) 0%,rgba(245,158,11,0.05) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:60px 20px}
+.b2b-content{max-width:1000px;margin:0 auto;text-align:center}
+.b2b-content h2{font-size:2rem;font-weight:800;margin-bottom:1rem}
+.b2b-content h2 em{color:var(--accent);font-style:normal}
+.b2b-content>p{color:var(--text-muted);max-width:600px;margin:0 auto 2rem}
+.b2b-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;text-align:left;margin-top:2rem}
+.b2b-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem}
+.b2b-card h3{font-size:1.1rem;margin-bottom:0.5rem;display:flex;align-items:center;gap:0.5rem}
+.b2b-card ul{color:var(--text-muted);font-size:0.9rem;margin:1rem 0;padding-left:1.2rem}
+.b2b-card ul li{margin-bottom:0.5rem}
+.b2b-card a{display:inline-block;margin-top:1rem;padding:10px 24px;background:var(--accent);color:#000;text-decoration:none;border-radius:6px;font-weight:600;font-size:0.9rem}
+
+.telegram-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;text-align:center;max-width:640px;margin:0 auto}
+
+.footer{max-width:1200px;margin:2rem auto 0;padding:2rem;border-top:1px solid var(--border);text-align:center}
+.footer p{font-size:0.82rem;color:var(--text-dim);margin-bottom:0.5rem}
+.footer a{color:var(--text-muted);text-decoration:none;transition:color 0.2s}
+.footer a:hover{color:var(--accent)}
+
+@media(max-width:768px){
+  .dual-cta{grid-template-columns:1fr}
+  .b2b-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+</style>
+<meta property="og:image" content="https://buildjobs.eu/og-image.png" />
+</head>
+<body>
+
+<header class="header">
+<div class="header-content">
+<a href="/" class="logo">build<span>jobs</span>.eu</a>
+<nav class="nav-links">
+<a href="#workers">For Workers</a>
+<a href="#b2b">For Contractors</a>
+
+
+</nav>
+<div class="lang-selector">
+<a href="/" class="lang-btn active">EN</a>
+
+<a href="/bg/" class="lang-btn">BG</a>
+
+</div>
+</div>
+</header>
+
+<section class="hero">
+<h1>Construction <em>Jobs</em> & <em>Teams</em> in Europe</h1>
+<p>Workers: Find construction jobs in Germany, Netherlands, Scandinavia. Contractors: Connect with employers for B2B projects.</p>
+</section>
+
+<div class="dual-cta reveal">
+<div class="cta-box" id="workers">
+<div class="icon">&#x1F477;</div>
+<h2>I'm a Worker</h2>
+<p>Looking for construction jobs in Europe. Welding, scaffolding, electrical, carpentry positions available.</p>
+<a href="https://interjob.ro/apply.html" class="cta-btn">Apply for Jobs</a>
+</div>
+<div class="cta-box" id="b2b-cta">
+<div class="icon">&#x1F3D7;</div>
+<h2>I'm a Contractor / Employer</h2>
+<p>Post projects or offer your team for construction contracts in Scandinavia and Western Europe.</p>
+
+</div>
+</div>
+
+<section class="section">
+<div class="section-divider"><h2>Why Work in Europe</h2></div>
+<div class="features reveal">
+<div class="feature">
+<div class="feature-icon">&#x1F4B0;</div>
+<h3>High Salaries</h3>
+<p>Earn 1,500-4,000 EUR/month with legal contracts and social benefits.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">&#x1F3E0;</div>
+<h3>Accommodation</h3>
+<p>Many employers provide free or subsidized housing for workers.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">&#x2708;&#xFE0F;</div>
+<h3>Visa Support</h3>
+<p>We help with work permits and visa processing for non-EU citizens.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">&#x1F4CB;</div>
+<h3>Legal Employment</h3>
+<p>All jobs are 100% legal with proper contracts and insurance.</p>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-divider"><h2>Jobs Available In</h2></div>
+<div class="countries reveal">
+<span class="country-tag">Norway</span>
+<span class="country-tag">Denmark</span>
+<span class="country-tag">Sweden</span>
+<span class="country-tag">Finland</span>
+<span class="country-tag">Germany</span>
+<span class="country-tag">Netherlands</span>
+<span class="country-tag">Belgium</span>
+<span class="country-tag">Austria</span>
+<span class="country-tag">Switzerland</span>
+</div>
+</section>
+
+<section class="b2b-section reveal" id="b2b">
+<div class="b2b-content">
+<h2>B2B <em>Contractor</em> Marketplace</h2>
+<p>Scandinavian employers post projects. Eastern European contractors bid with their teams. Direct business connections.</p>
+
+<div class="b2b-grid">
+<div class="b2b-card">
+<h3>&#x1F3E2; For Employers</h3>
+<p>Post your construction or oil & gas projects in Norway, Denmark, Sweden, Finland.</p>
+<ul>
+<li>Post project requirements</li>
+<li>Receive proposals from verified contractors</li>
+<li>Review team certifications</li>
+<li>Direct communication</li>
+</ul>
+
+</div>
+<div class="b2b-card">
+<h3>&#x1F6E0; For Contractors</h3>
+<p>Offer your skilled teams from Romania, Bulgaria, Poland for European projects.</p>
+<ul>
+<li>Browse available projects</li>
+<li>Submit proposals with team details</li>
+<li>Get verified to stand out</li>
+<li>Win contracts directly</li>
+</ul>
+
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-divider"><h2>Apply via Telegram</h2></div>
+<div class="telegram-box reveal">
+<div style="font-size:3rem;margin-bottom:1rem">&#x1F916;</div>
+<h3 style="font-size:1.2rem;font-weight:700;margin-bottom:0.5rem">Send Your CV on Telegram</h3>
+<p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:1.2rem">Open our Telegram bot, send your CV, and get matched with employers across Europe.</p>
+<a href="https://t.me/BuildJobsEU_bot" target="_blank" style="display:inline-flex;align-items:center;gap:8px;padding:14px 32px;background:#229ED9;color:#fff;text-decoration:none;border-radius:6px;font-weight:700">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.329-.913.489-1.302.481-.428-.009-1.252-.242-1.865-.442-.751-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.015 3.333-1.386 4.025-1.627 4.477-1.635.099-.002.321.023.465.141.12.098.153.229.169.339.015.11.035.322.019.496z"/></svg>
+@BuildJobsEU_bot</a>
+</div>
+</section>
+
+<footer class="footer">
+<p><strong style="color:var(--text)">BuildJobs.eu</strong> - Workers & Contractors in European Construction</p>
+<p style="margin-top:10px">
+<a href="/jobs.html">Jobs</a> | <a href="https://interjob.ro/apply.html">Apply</a> | <a href="/employers.html">Employers</a> | <a href="/employers.html">Contact</a> | <a href="/privacy.html">Privacy</a>
+</p>
+<p style="margin-top:15px;font-size:0.75rem">&copy; 2026 buildjobs.eu</p>
+</footer>
+
+<script>
+const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+<script>
+!function(t,e){var o,n,p,r;e.__SV| (window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]]),a[o[0]]=t}for(var c=0;c<2;c++)g(i,s[c]),e._c=[void 0].concat(e._c| [])};function d(t){var o=t.gapi| {};return o.load,o.load=function(e,n,p){}};e.init=function(i,s){var a="analytics/0.0.6";t.Sentry&&t.Sentry.init({dsn:"https://82357b598ee347b2b3f16e0b32083c91@sentry.tryghost.io/593"})};o=t.createElement("script");o.async=!0;o.src="https://us-assets.i.posthog.com/static/array.js";p=t.getElementsByTagName("script")[0];p.parentNode.insertBefore(o,p);e.i=[]} )(window,window.posthog| []);
+posthog.init("phc_shRANXNXNAHmSgf3Y3pBHWyg3X2h7C87B8xoem3rWehi",{api_host:'https://us.i.posthog.com'})
+</script>
+</body>
+</html>
